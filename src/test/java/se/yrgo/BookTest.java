@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BookTest {
     @Test
-    public void newBookStatusAsAvailable(){
+    public void testNewBookStatusAsAvailable(){
         Book book = new Book("Introduction to Java", "K. Philips", "13453984573922",1);
         assertEquals(LoanStatus.AVAILABLE, book.getLoanStatus());
     }

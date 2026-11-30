@@ -35,13 +35,12 @@ public class Library {
 
     public void addNewBook(Book book) {
         if (!bookList.isEmpty()) {
-            for (Book existingBook : bookList)
-                if (existingBook.equals(book)) {
-                    throw new IllegalArgumentException("Book already exists!");
-                }
+            if (bookList.contains(book)) {
+                throw new IllegalArgumentException("Book already exists!");
+            }
         }
-        bookList.add(book);
-        System.out.println("Book added!");
+            bookList.add(book);
+            System.out.println("Book added!");
     }
 
     public void removeBook(Book book) {
