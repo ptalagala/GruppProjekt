@@ -1,3 +1,5 @@
+dependency-reduced-pom.xml
+
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
@@ -5,11 +7,13 @@ target/
 .kotlin
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/workspace.xml
+.idea/encodings.xml
+.idea/misc.xml
 .idea/libraries/
 *.iws
 *.iml
