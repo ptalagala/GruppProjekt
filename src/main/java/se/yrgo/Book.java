@@ -10,9 +10,24 @@ public class Book implements Comparable<Book> {
     private LoanStatus loanStatus;
 
     public Book(String title, String author, String isbn, int copyNo) {
-        this.title = title;
-        this.author = author;
-        this.isbn = isbn;
+        if (!title.trim().isEmpty()) {
+            this.title = title.trim();
+        } else {
+            throw new IllegalArgumentException("Title cannot be empty.");
+        }
+
+        if (!author.trim().isEmpty()) {
+            this.author = author.trim();
+        } else {
+            throw new IllegalArgumentException("Author cannot be empty.");
+        }
+
+        if (isbn.trim().length() == 13 || isbn.trim().length() == 10) {
+            this.isbn = isbn.trim();
+        } else {
+            throw new IllegalArgumentException("Invalid ISBN format.");
+        }
+
         this.copyNo = copyNo;
         this.loanStatus = LoanStatus.AVAILABLE;
     }

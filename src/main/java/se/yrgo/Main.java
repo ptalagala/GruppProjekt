@@ -31,7 +31,9 @@ public class Main {
                             "3: Return Book \n" +
                             "4: Show My Books \n" +
                             "5: Show User Info \n" +
-                            "6: QUIT");
+                            "6: Add New Book \n" +
+                            "7: Remove Book \n" +
+                            "8: QUIT");
 
             if (scanner.hasNextInt()) {
                 int choice = scanner.nextInt();
@@ -109,7 +111,15 @@ public class Main {
                         showUserInfo(loggedInUser);
                         break;
 
-                    case 6: // Quit
+                    case 6: // Add New Book
+                        addNewBookToLibrary(scanner, library);
+                        break;
+
+                    case 7: // Remove Book
+                        removeBookFromLibrary(scanner, library);
+                        break;
+
+                    case 8: // Quit
                         System.out.println("Exiting the program. Goodbye!");
                         System.exit(0);
                     default:
@@ -119,6 +129,49 @@ public class Main {
                 System.out.println("Invalid input. Please enter a number.");
             }
         }
+    }
+
+    private static void removeBookFromLibrary(Scanner scanner, Library library) {
+        System.out.println("Books currently available:");
+        for (Book book : library.getBookByStatus(LoanStatus.AVAILABLE)) {
+            System.out.println(book);
+        }
+        System.out.println("Enter title of book to remove.");
+        String title = scanner.nextLine();
+        Book bookToRemove = null;
+
+        for (Book book : library.getBookByStatus(LoanStatus.AVAILABLE)) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                bookToRemove = book;
+                library.removeBook(bookToRemove);
+                break;
+            }
+        }
+        if (bookToRemove == null) {
+            System.out.println("Book not found or not available.");
+        }
+    }
+
+    private static void addNewBookToLibrary(Scanner scanner, Library library) {
+        System.out.println("Enter Book Details.");
+        System.out.printf("Title: ");
+        String title = scanner.nextLine();
+        System.out.printf("Author: ");
+        String author = scanner.nextLine();
+        System.out.printf("ISBN: ");
+        String isbn = scanner.nextLine();
+
+        int copyNo = library.getBookList().stream()
+                .filter(book -> book.getIsbn().equals(isbn))
+                .mapToInt(Book::getCopyNo)
+                .max()
+                .orElse(0) + 1;
+        try {
+            library.addNewBook(new Book(title, author, isbn, copyNo));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Failed to add book to library. " + e.getMessage());
+        }
+
     }
 
     // ---- Log in / create account. Keeps asking until someone is logged in. ----

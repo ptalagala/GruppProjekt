@@ -50,10 +50,24 @@ public class LibraryTest {
     public void testRemoveExistingBookFromLibrary(){
         Library library = new Library("Test Library");
         Book book1 = new Book("Introduction to Java Programming", "Y. Liang", "9781292469966", 1);
+        library.addNewBook(book1);
 
         library.removeBook(book1);
         assertFalse(library.getBookList().contains(book1));
         assertEquals(0, library.getBookList().size());
+    }
+
+    @Test
+    public void testRemoveNonExistingBookFromLibrary(){
+        Library library = new Library("Test Library");
+        Book book1 = new Book("Hello World!", "Unknown", "1231292469678", 1);
+
+        try {
+            library.removeBook(book1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            System.out.println("IllegalArgumentException thrown");
+        }
     }
 
     @Test
