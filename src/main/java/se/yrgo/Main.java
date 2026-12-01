@@ -23,13 +23,14 @@ public class Main {
 
         // ---- Menu (loggedInUser is set from here on) ----
         while (true) { // Provide the user the main menu until the user quits.
+            System.out.println();
             System.out.println(
                     "What do you want to do? \n" +
                             "1: Remove Your Account \n" +
                             "2: Borrow Book \n" +
                             "3: Return Book \n" +
                             "4: Show My Books \n" +
-                            "5: Show user info \n" +
+                            "5: Show User Info \n" +
                             "6: QUIT");
 
             if (scanner.hasNextInt()) {
@@ -45,6 +46,7 @@ public class Main {
                         for (Book book : library.getBookByStatus(LoanStatus.AVAILABLE)) {
                             System.out.println(book);
                         }
+                        System.out.println();
                         System.out.println("Enter the title of the book you want to borrow:");
                         String title = scanner.nextLine();
                         Book bookToBorrow = null;
