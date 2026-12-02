@@ -1,7 +1,7 @@
 #! /bin/bash
 
 CLASS_PATH="target/LibraryProject-1.0-SNAPSHOT.jar"
-MAIN_CLASS="se.yrgo.Main"
+MAIN_CLASS="se.yrgo.ui.Main"
 
 echo "Building..."
 mvn clean install

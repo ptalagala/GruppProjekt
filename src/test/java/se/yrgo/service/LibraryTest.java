@@ -1,9 +1,8 @@
-package se.yrgo;
+package se.yrgo.service;
 
 import org.junit.jupiter.api.Test;
 import se.yrgo.model.Book;
 import se.yrgo.model.LoanStatus;
-import se.yrgo.service.Library;
 
 import static org.junit.jupiter.api.Assertions.*;
 

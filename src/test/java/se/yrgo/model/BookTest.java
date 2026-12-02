@@ -1,10 +1,8 @@
-package se.yrgo;
+package se.yrgo.model;
 
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import se.yrgo.model.Book;
-import se.yrgo.model.LoanStatus;
 
 import static org.junit.jupiter.api.Assertions.*;
 
