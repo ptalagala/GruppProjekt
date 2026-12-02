@@ -7,7 +7,6 @@ public class Library {
     private List<Book> bookList;
     // private List<User> libraryUser;
 
-
     public Library(String libraryName) {
         this.libraryName = libraryName;
         this.bookList = new ArrayList<>();

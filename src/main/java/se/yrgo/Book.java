@@ -43,9 +43,11 @@ public class Book implements Comparable<Book> {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass())
+            return false;
         Book book = (Book) o;
-        return copyNo == book.copyNo && Objects.equals(title, book.title) && Objects.equals(author, book.author) && Objects.equals(isbn, book.isbn);
+        return copyNo == book.copyNo && Objects.equals(title, book.title) && Objects.equals(author, book.author)
+                && Objects.equals(isbn, book.isbn);
     }
 
     @Override
@@ -63,4 +65,3 @@ public class Book implements Comparable<Book> {
         return this.title.compareTo(o.title);
     }
 }
-
