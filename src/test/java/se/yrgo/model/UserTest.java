@@ -1,8 +1,6 @@
-package se.yrgo;
+package se.yrgo.model;
 
 import org.junit.jupiter.api.Test;
-import se.yrgo.model.User;
-import se.yrgo.model.Book;
 
 import static org.junit.jupiter.api.Assertions.*;
 
