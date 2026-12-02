@@ -33,18 +33,23 @@ public class Library {
     }
 
     public void addNewBook(Book book) {
-        if (!bookList.isEmpty()) {
-            for (Book existingBook : bookList)
-                if (existingBook.equals(book)) {
-                    throw new IllegalArgumentException("Book already exists!");
-                }
+        if (!bookList.isEmpty() && bookExists(book)) {
+            throw new IllegalArgumentException("Book already exists!");
         }
         bookList.add(book);
         System.out.println("Book added!");
     }
 
     public void removeBook(Book book) {
-        bookList.remove(book);
-        System.out.println("Book removed!");
+        if (!bookList.isEmpty() && bookExists(book)) {
+            bookList.remove(book);
+            System.out.println("Book removed!");
+        } else {
+            throw new IllegalArgumentException("Book not available to remove!");
+        }
+    }
+
+    public boolean bookExists(Book book) {
+        return bookList.contains(book);
     }
 }
