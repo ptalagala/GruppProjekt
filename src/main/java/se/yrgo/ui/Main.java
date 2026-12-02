@@ -1,6 +1,11 @@
-package se.yrgo;
+package se.yrgo.ui;
 
 import java.util.*;
+import se.yrgo.database.Database;
+import se.yrgo.model.Book;
+import se.yrgo.model.LoanStatus;
+import se.yrgo.model.User;
+import se.yrgo.service.Library;
 
 public class Main {
     static void main() {
@@ -41,6 +46,7 @@ public class Main {
 
                 switch (choice) {
                     case 1: // Remove account
+                        removeAccount(database, loggedInUser);
                         break;
                     case 2: // Borrow a book
                         library.getBookList().sort(Comparator.naturalOrder());
@@ -174,7 +180,7 @@ public class Main {
 
     }
 
-    // ---- Log in / create account. Keeps asking until someone is logged in. ----
+    // Log in / create account. Keeps asking until someone is logged in.
     private static User logIn(Scanner scanner, Database database) {
         while (true) {
             System.out.println("1: Log in, 2: Create account");
@@ -207,6 +213,20 @@ public class Main {
             } else {
                 System.out.println("Invalid choice.");
             }
+        }
+    }
+
+    private static void removeAccount(Database database, User user) {
+
+        System.out.println("Are you sure you want to remove your account? (y/n)");
+
+        try {
+            database.removeUser(user.getCustomerID());
+            database.saveDatabaseAsJson();
+
+            System.out.println("Your account has been removed.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error removing account: " + e.getMessage());
         }
     }
 

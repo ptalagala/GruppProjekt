@@ -1,6 +1,8 @@
-package se.yrgo;
+package se.yrgo.service;
 
 import java.util.*;
+import se.yrgo.model.Book;
+import se.yrgo.model.LoanStatus;
 
 public class Library {
     private String libraryName;

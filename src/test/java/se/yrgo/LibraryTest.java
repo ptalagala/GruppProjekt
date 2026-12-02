@@ -1,6 +1,9 @@
 package se.yrgo;
 
 import org.junit.jupiter.api.Test;
+import se.yrgo.model.Book;
+import se.yrgo.model.LoanStatus;
+import se.yrgo.service.Library;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,7 +50,7 @@ public class LibraryTest {
     }
 
     @Test
-    public void testRemoveExistingBookFromLibrary(){
+    public void testRemoveExistingBookFromLibrary() {
         Library library = new Library("Test Library");
         Book book1 = new Book("Introduction to Java Programming", "Y. Liang", "9781292469966", 1);
         library.addNewBook(book1);
@@ -58,7 +61,7 @@ public class LibraryTest {
     }
 
     @Test
-    public void testRemoveNonExistingBookFromLibrary(){
+    public void testRemoveNonExistingBookFromLibrary() {
         Library library = new Library("Test Library");
         Book book1 = new Book("Hello World!", "Unknown", "1231292469678", 1);
 
@@ -71,7 +74,7 @@ public class LibraryTest {
     }
 
     @Test
-    public void testGetAvailableBooksInLibrary(){
+    public void testGetAvailableBooksInLibrary() {
         Library library = new Library("Test Library");
         Book book1 = new Book("Introduction to Java Programming", "Y. Liang", "9781292469966", 1);
         Book book2 = new Book("Introduction to Java Programming", "Y. Liang", "9781292469966", 2);
@@ -79,12 +82,12 @@ public class LibraryTest {
         library.addNewBook(book1);
         library.addNewBook(book2);
 
-       assertEquals(2, library.getBookByStatus(LoanStatus.AVAILABLE).size());
+        assertEquals(2, library.getBookByStatus(LoanStatus.AVAILABLE).size());
 
     }
 
     @Test
-    public void testGetBorrowedBooksInLibrary(){
+    public void testGetBorrowedBooksInLibrary() {
 
         Library library = new Library("Test Library");
         Book book1 = new Book("Introduction to Java Programming", "Y. Liang", "9781292469966", 1);
@@ -101,5 +104,3 @@ public class LibraryTest {
 
     }
 }
-
-

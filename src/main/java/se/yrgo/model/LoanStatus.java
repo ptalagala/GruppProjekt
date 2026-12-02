@@ -1,4 +1,4 @@
-package se.yrgo;
+package se.yrgo.model;
 
 public enum LoanStatus {
     AVAILABLE, BORROWED;

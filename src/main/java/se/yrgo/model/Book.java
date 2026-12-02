@@ -1,4 +1,4 @@
-package se.yrgo;
+package se.yrgo.model;
 
 import java.util.Objects;
 
