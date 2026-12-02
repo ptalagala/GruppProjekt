@@ -8,7 +8,6 @@ import se.yrgo.model.LoanStatus;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 public class BookTest {
     @Test
     public void testNewBookStatusAsAvailable() {
@@ -60,14 +59,14 @@ public class BookTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"1234567890", "1234567890123"})
+    @ValueSource(strings = { "1234567890", "1234567890123" })
     public void testNewBookWithValidIsbn(String isbn) {
         Book book1 = new Book("Introduction to Java Programming", "Y. Liang", isbn, 1);
         assertEquals(isbn, book1.getIsbn());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"123456789", "12345678901", "123456789012", "12345678901234"})
+    @ValueSource(strings = { "123456789", "12345678901", "123456789012", "12345678901234" })
     public void testNewBookWithInvalidIsbn(String isbn) {
         try {
             Book book1 = new Book("Introduction to Java Programming", "Y. Liang", isbn, 1);
