@@ -102,4 +102,5 @@ public class LibraryTest {
         assertEquals(1, library.getBookByStatus(LoanStatus.BORROWED).size());
 
     }
+
 }
