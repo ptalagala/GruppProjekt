@@ -1,36 +1,36 @@
-# Library Project
+# Biblioteksprojekt
 
-A Java console application for managing a small library. Users can create an account or log in, borrow and return books, view their borrowed books and account information, and add or remove available book copies.
+En Java-konsolapplikation för att hantera ett mindre bibliotek. Användare kan skapa ett konto eller logga in, låna och lämna tillbaka böcker, visa sina lån och kontouppgifter samt lägga till eller ta bort tillgängliga exemplar av böcker.
 
-## How it works
+## Så fungerar det
 
-- On startup, the application creates a catalogue with a set of example books and loads user accounts from `database.json`.
-- Users log in with their customer ID and password, or create an account and receive a customer ID.
-- After logging in, a numbered menu provides account removal, borrowing and returning books, viewing borrowed books or user information, and adding or removing books.
-- Account data is stored as JSON in `database.json`. 
+- När applikationen startar skapas en katalog med ett antal exempelböcker och användarkonton läses in från `database.json`.
+- Användare loggar in med sitt kund-ID och lösenord, eller skapar ett konto och får då ett kund-ID.
+- Efter inloggning ger en numrerad meny tillgång till att ta bort kontot, låna och lämna tillbaka böcker, visa lån eller användaruppgifter samt lägga till eller ta bort böcker.
+- Kontouppgifter lagras som JSON i `database.json`.
 
-## Requirements
+## Krav
 
-- Java Development Kit (JDK) 25 or later
+- Java Development Kit (JDK) 25 eller senare
 - Apache Maven
 
-The project uses Maven to download its dependencies and build the application.
+Projektet använder Maven för att hämta beroenden och bygga applikationen.
 
-## Build and run
+## Bygg och kör
 
-Run these commands from the project directory (the directory containing `pom.xml` and `run.sh`):
+Kör följande kommandon från projektkatalogen (katalogen som innehåller `pom.xml` och `run.sh`):
 
 ```sh
 chmod u+x run.sh
 ./run.sh
 ```
 
-`chmod u+x run.sh` gives the script permission to execute at user level. It only needs to be done once per checkout. If the script is already executable, you can skip that command.
+`chmod u+x run.sh` ger skriptet behörighet att köras av den aktuella användaren. Det behöver bara göras en gång per checkout. Om skriptet redan är körbart kan du hoppa över kommandot.
 
-The script builds and installs the project with Maven, generates the Javadocs, then starts the console application. You can also run it without changing its permissions:
+Skriptet bygger och installerar projektet med Maven, genererar Javadoc-dokumentationen och startar sedan konsolapplikationen. Du kan också köra skriptet utan att ändra dess behörigheter:
 
 ```sh
 bash run.sh
 ```
 
-The script reads and writes `database.json` relative to the current working directory, so run it from the project directory.
+Skriptet läser och skriver `database.json` i förhållande till den aktuella arbetskatalogen. Kör det därför från projektkatalogen.
