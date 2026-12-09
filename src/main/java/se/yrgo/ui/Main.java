@@ -28,7 +28,6 @@ public class Main {
 
         // ---- Menu (loggedInUser is set from here on) ----
         while (true) { // Provide the user the main menu until the user quits.
-            System.out.println();
             System.out.println(
                     "What do you want to do? \n" +
                             "1: Remove Your Account \n" +
@@ -133,6 +132,7 @@ public class Main {
                 }
             } else {
                 System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine();
             }
         }
     }
