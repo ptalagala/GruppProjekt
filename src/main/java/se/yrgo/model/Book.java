@@ -2,6 +2,10 @@ package se.yrgo.model;
 
 import java.util.Objects;
 
+/**
+ * Represents one physical copy of a book, including its details
+ * and current loan status.
+ */
 public class Book implements Comparable<Book> {
     private String title;
     private String author;
@@ -9,6 +13,15 @@ public class Book implements Comparable<Book> {
     private int copyNo;
     private LoanStatus loanStatus;
 
+    /**
+     * Creates an available copy of a book.
+     *
+     * @param title book title
+     * @param author book author
+     * @param isbn ISBN with 10 or 13 characters
+     * @param copyNo copy number for this book
+     * @throws IllegalArgumentException if the title or author is blank, or the ISBN length is invalid
+     */
     public Book(String title, String author, String isbn, int copyNo) {
         if (!title.trim().isEmpty()) {
             this.title = title.trim();

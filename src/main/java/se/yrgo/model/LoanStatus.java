@@ -1,5 +1,6 @@
 package se.yrgo.model;
 
+/** Describes whether a book copy is available or currently borrowed. */
 public enum LoanStatus {
     AVAILABLE, BORROWED;
 
