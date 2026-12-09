@@ -7,7 +7,9 @@ import se.yrgo.model.LoanStatus;
 import se.yrgo.model.User;
 import se.yrgo.service.Library;
 
+/** Runs the console-based library application and handles its user interactions. */
 public class Main {
+    /** Starts the library application, logs in a user, and runs the main menu. */
     static void main() {
 
         Scanner scanner = new Scanner(System.in);
@@ -137,6 +139,12 @@ public class Main {
         }
     }
 
+    /**
+     * Prompts for a title and removes the matching available book copy.
+     *
+     * @param scanner reads the title entered by the user
+     * @param library library from which to remove the book
+     */
     private static void removeBookFromLibrary(Scanner scanner, Library library) {
         System.out.println("Books currently available:");
         for (Book book : library.getBookByStatus(LoanStatus.AVAILABLE)) {
@@ -158,6 +166,13 @@ public class Main {
         }
     }
 
+    /**
+     * Prompts for book details, assigns the next copy number for its ISBN, and
+     * adds the book to the library.
+     *
+     * @param scanner reads the book details entered by the user
+     * @param library library to which the book is added
+     */
     private static void addNewBookToLibrary(Scanner scanner, Library library) {
         System.out.println("Enter Book Details.");
         System.out.printf("Title: ");
@@ -180,7 +195,13 @@ public class Main {
 
     }
 
-    // Log in / create account. Keeps asking until someone is logged in.
+    /**
+     * Repeatedly prompts the user to log in or create an account.
+     *
+     * @param scanner reads the user's choice and account credentials
+     * @param database provides access to stored user accounts
+     * @return the user who successfully logged in or created an account
+     */
     private static User logIn(Scanner scanner, Database database) {
         while (true) {
             System.out.println("1: Log in, 2: Create account");
@@ -216,6 +237,12 @@ public class Main {
         }
     }
 
+    /**
+     * Removes the user's account from the database and saves the updated data.
+     *
+     * @param database database containing the account
+     * @param user user whose account is to be removed
+     */
     private static void removeAccount(Database database, User user) {
 
         System.out.println("Are you sure you want to remove your account? (y/n)");
@@ -230,6 +257,11 @@ public class Main {
         }
     }
 
+    /**
+     * Prints the user's account and contact information.
+     *
+     * @param user1 user whose information is displayed
+     */
     private static void showUserInfo(User user1) {
         System.out.printf("User added:%nName: %s%nAddress: %s%nEmail: %s%nCustomer ID: %s%nPhone: %s%n",
                 user1.getFullName(), user1.getAddress(), user1.getEmail(), user1.getCustomerID(),
